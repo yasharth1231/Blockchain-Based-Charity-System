@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Charity Donation DApp</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.4/dist/web3.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Connecting donors with causes that matter</h1>
+    <div class="header-actions">
+      <button class="btn" onclick="location.href='login.html'">Get Started - Login / Sign Up</button>
+    </div>
+  </header>
+  <div class="container">
+    <div class="card">
+      <h2>Featured Campaigns</h2>
+      <div id="featured" class="grid"></div>
+    </div>
+  </div>
+  <div class="footer">Demo on Ganache • Use MetaMask accounts • Save .env and DB before starting</div>
+  <script src="js/web3-init.js"></script>
+  <script>
+    // Load a few campaigns for the landing page
+    async function loadFeatured() {
+      const res = await axios.get('/api/campaigns');
+      const list = res.data.slice(0, 6);
+      const container = document.getElementById('featured');
+      container.innerHTML = '';
+      for (const c of list) {
+        const onchain = await window.app.contract.methods.campaigns(c.contract_campaign_id).call();
+        const pct = Math.min(100, Math.floor((onchain.raisedWei * 100) / onchain.goalWei));
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${c.image_url || 'https://picsum.photos/seed/'+c.id+'/600/300'}" style="width:100%;height:150px;object-fit:cover;border-radius:12px;">
+          <h3>${c.title}</h3>
+          <div class="badge">${c.category || 'General'}</div>
+          <p>${(onchain.raisedWei/1e18).toFixed(4)} / ${(onchain.goalWei/1e18).toFixed(4)} ETH</p>
+          <div class="progress"><div style="width:${pct}%"></div></div>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn" onclick="location.href='login.html'">Donate Now</button>
+          </div>
+        `;
+        container.appendChild(card);
+      }
+    }
+    window.addEventListener('load', loadFeatured);
+  </script>
+</body>
+</html>

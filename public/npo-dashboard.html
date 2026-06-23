@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NPO Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.4/dist/web3.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Nonprofit Organization Dashboard</h1>
+    <div class="header-actions">
+      <button id="connectBtn" class="btn" onclick="connectWallet('connectBtn')">Connect Wallet</button>
+      <button class="btn secondary" onclick="logout()">Log Out</button>
+    </div>
+  </header>
+  <div class="container">
+    <div class="card">
+      <h2>Create Campaign</h2>
+      <div class="row">
+        <div style="flex:1; min-width:260px;">
+          <label>Title</label>
+          <input id="c_title" class="input" />
+        </div>
+        <div style="flex:1; min-width:200px;">
+          <label>Category</label>
+          <input id="c_category" class="input" />
+        </div>
+        <div style="flex:1; min-width:200px;">
+          <label>Goal (ETH)</label>
+          <input id="c_goal" class="input" placeholder="e.g., 1.5" />
+        </div>
+      </div>
+      <label>Description/Story</label>
+      <textarea id="c_desc" rows="4" class="input"></textarea>
+      <div class="row">
+        <input id="c_image" type="file" />
+        <button class="btn" onclick="createCampaign()">Create</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Your Campaigns</h2>
+      <div id="my_campaigns" class="grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Campaign Transactions</h2>
+      <div class="row">
+        <select id="transaction_campaign_select" class="input" onchange="loadCampaignTransactions()">
+          <option value="">Select a campaign to view transactions</option>
+        </select>
+      </div>
+      <div id="transaction_summary" style="margin: 15px 0; padding: 10px; background: #f5f5f5; border-radius: 8px; display: none;">
+        <h4>Transaction Summary</h4>
+        <p><strong>Total Transactions:</strong> <span id="total_transactions">0</span></p>
+        <p><strong>Total Amount:</strong> <span id="total_amount">0</span> ETH</p>
+        <p><strong>Average Amount:</strong> <span id="avg_amount">0</span> ETH</p>
+      </div>
+      <div id="transactions_list" class="transactions-container">
+        <p style="text-align: center; color: #666;">Select a campaign to view transactions</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/web3-init.js"></script>
+  <script src="js/npo-dashboard.js"></script>
+</body>
+</html>
